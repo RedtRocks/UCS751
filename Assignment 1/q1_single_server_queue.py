@@ -79,8 +79,8 @@ def main():
           f"= {(total_wait + busy) / n:.3f}")
     print(f"Server utilisation rho        = {busy}/{T} = {busy / T:.3f}")
     print(f"Average wait of those who wait = {total_wait}/{n_wait} = {total_wait / n_wait:.3f} min")
-    print("The server is never idle between t = 0 and t = 30, since every customer")
-    print("arrives before the previous one leaves, so the queue keeps growing.")
+    print(f"The teller stays busy for all {T} minutes. Each customer after the first")
+    print("arrives before the previous customer finishes and has to wait.")
 
     area = time_weighted_queue(rows)
     print("\n(c) Time-weighted queue length")
@@ -88,19 +88,13 @@ def main():
     print(f"Little's law check: Lq = lambda * Wq = ({n}/{T}) * ({total_wait}/{n}) "
           f"= {(n / T) * (total_wait / n):.3f}")
     print("""
-Q(t) is a continuous-time quantity: it keeps a value for some time and only
-changes at events. Its true average is
-
-    Lq = (1/T) * integral of Q(t) dt = (1/T) * sum of Q_i * (t_(i+1) - t_i)
-
-Events in a discrete-event simulator are not equally spaced. If we just average
-Q at the event times, a queue length that lasted 10 minutes counts the same as
-one that lasted 0.1 minutes, so the answer depends on how many events happened
-rather than how long the queue was there. Customer-based statistics (like
-average wait) are fine as simple averages because each customer counts once,
-but queue length is a time-based statistic, so every value has to be weighted
-by how long it lasted. The simulator keeps an "area" accumulator, adding
-Q * (time since last event) at every event, and divides by T at the end.""")
+Q(t) is the number of customers waiting at time t. Between events, that
+number stays the same. Multiply each queue length by the time it lasted, add
+those products, and divide by the total run time T.
+For example, a queue of 3 that lasts 10 minutes adds 30 customer-minutes. A
+queue of 3 that lasts 1 minute adds 3. An average over event times would give
+both intervals the same weight. For average waiting time, each customer
+contributes one wait, so a simple average works.""")
 
 
 if __name__ == "__main__":

@@ -97,17 +97,11 @@ def main():
 
     print("""
 (b) State-space explosion
-A DFA must represent the global state explicitly. With n processes of k local
-states each, the product automaton needs up to k^n states, so adding one
-process multiplies its size by k (exponential growth).
-A Petri net is a local description: each process adds its own places and
-transitions, and the global state is just the token distribution (marking).
-The net grows linearly (about n*k places) even if the reachable markings are
-many. Independent transitions can fire in any order without listing every
-interleaving, shared resources are just extra places, and structural analysis
-(P/T-invariants from the incidence matrix) works on the small net directly,
-so properties like mutual exclusion can be proved without building the full
-state space.""")
+With n processes and k possible states per process, a DFA can need up to k^n
+states to list all the combinations. A Petri net describes each process with
+its own places and transitions. The tokens show the current combination. For
+mutual exclusion, the single mutex token is enough to prove that only one
+process can enter its critical section at a time.""")
 
     print("(c) Rule 90, s(i,t+1) = s(i-1,t) XOR s(i+1,t), 9 cells, periodic")
     for t, row in enumerate(rule90([0, 0, 0, 0, 1, 0, 0, 0, 0], 3)):
@@ -118,12 +112,9 @@ state space.""")
         wrong[i] = wrong[(i - 1) % 9] ^ wrong[(i + 1) % 9]
     print(f"  in-place update of t=0 (wrong): {' '.join(map(str, wrong))}")
     print("""
-Why double-buffering: a CA updates synchronously, so every new cell must use
-only the values at time t. Updating a single array in place (left to right)
-means cell i-1 already holds its t+1 value when cell i is computed, so the
-update mixes t and t+1 values and becomes a different rule (see the wrong row
-above). The result would also depend on the scanning order. So we read from
-the current array, write into a second array, and swap them after each step.""")
+Each cell in the next row uses its neighbors from the current row. An
+in-place update from left to right can read a left neighbor that has already
+changed. Writing to a second list lets every cell use the same old row.""")
 
 
 if __name__ == "__main__":

@@ -70,21 +70,14 @@ def main():
         print("  |Z0| >= 1.96 -> reject H0")
 
     print("""
-(c) Not rejecting H0 does not prove randomness
-A test can only find evidence against H0. Failing to reject only means this
-test did not find a problem with this sample; it does not show H0 is true.
- - each test checks one property only (here frequency and up/down order);
-   a generator can pass these and still have lag-k correlation, bad
-   higher-dimensional structure or a short period
- - with N = 20 the tests have very low power
- - a PRNG is deterministic (same seed, same sequence), so it is never truly
-   random; passing more tests only increases our confidence
-
-Mersenne Twister (MT19937) vs LCG: its period is 2^19937 - 1 compared to at
-most m (about 2^31 or 2^64) for an LCG, and it is equidistributed in up to 623
-dimensions, so it does not have the lattice/hyperplane structure of LCGs like
-RANDU, while still being fast. (It is not cryptographically secure, but that
-does not matter for simulation.)""")
+(c) What the tests tell us
+The chi-square test checks how evenly the values fill the four intervals. The
+runs test checks how often the direction changes. With only 20 values, both
+tests can miss problems such as dependence between values several steps
+apart.
+An LCG with modulus m can repeat after at most m steps. MT19937 has a period
+of 2^19937 - 1 and is equidistributed in up to 623 dimensions at 32-bit
+precision. Both are deterministic, so the seed fixes the sequence.""")
 
 
 if __name__ == "__main__":

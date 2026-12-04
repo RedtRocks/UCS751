@@ -19,6 +19,7 @@ def exponential(u, mean):
 
 
 def composition(u_pick, u_gen):
+    # One draw picks the ticket type. The next draw gives its service time.
     if u_pick <= 0.65:
         return "standard", 2 + 4 * u_gen
     return "complex", exponential(u_gen, 10)
@@ -51,7 +52,8 @@ def main():
     print(f"  (with the X = -10 ln U form: X = {-10 * math.log(U[4]):.2f} min)")
 
     print("\n(c) Acceptance-rejection, f(x) = 3x^2, g(x) = 1 on [0,1]")
-    c = max(3 * (i / 10000) ** 2 for i in range(10001))
+    # The ratio f(x)/g(x) increases up to x = 1.
+    c = 3.0
     print(f"  f(x)/g(x) = 3x^2 is increasing, max at x = 1 -> tightest c = {c:.0f}")
     print("  Algorithm:")
     print("   1. generate Y ~ U(0,1) and U ~ U(0,1)")

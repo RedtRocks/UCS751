@@ -73,24 +73,14 @@ def main():
     print("is still on the way, so M = 12 is not enough to cover lead-time demand.")
 
     print("""
-(c) Disadvantages vs inherent limitations
-Disadvantages are practical drawbacks that better tools, money or skill can
-reduce:
- - building a good model needs special training; two people may build quite
-   different models of the same system
- - building and running models can be expensive and slow
- - outputs are random, so it is hard to tell if a result comes from the
-   system or from randomness; careful statistical analysis is needed
- - simulation is sometimes used where an exact analytical solution exists
-Inherent limitations come from the nature of simulation itself:
- - simulation does not optimise; it only evaluates the scenarios we give it,
-   and there is no guarantee of finding the best policy
- - results are estimates with sampling error that can only be reduced
-   (error ~ 1/sqrt(n)), never removed
- - a model is only as good as its assumptions and input data and can never
-   be fully validated
- - results apply to the specific scenario simulated and do not give a
-   general closed-form input-output relationship""")
+(c) Practical drawbacks and limitations
+Building a model takes time, and running it many times can be expensive. A
+simple calculation may be enough if the system has an exact solution.
+For this inventory example, a simulation can estimate the cost of a chosen
+policy. Finding a cheaper policy still requires testing other choices or
+using an optimization method. More runs can make a cost estimate more
+precise. Its accuracy still depends on how well the demand and lead times in
+the model match the real system.""")
 
 
 if __name__ == "__main__":

@@ -84,19 +84,14 @@ def main():
     print("  are below 0.44, and with N = 5 the KS test has very little power.")
 
     print("""
-(d) Why passing a 1-D test is not enough
-Chi-square and KS only check that single numbers are spread evenly on [0,1].
-They say nothing about how consecutive numbers relate. Simulations use numbers
-together (e.g. (R1, R2, R3) as a point in a cube, or arrival and service times
-from consecutive numbers). If consecutive values are dependent, these points
-fall on a few planes and large regions of the space are never sampled.
-
-IBM's RANDU, X(n+1) = 65539 X(n) mod 2^31, looks uniform in 1-D. But since
-65539 = 2^16 + 3, X(n+2) = 6 X(n+1) - 9 X(n) (mod 2^31), so every consecutive
-triple lies on one of only 15 parallel planes in the unit cube. 3-D Monte Carlo
-results using RANDU were biased, and many published results had to be checked
-again. So generators must also pass multi-dimensional tests (spectral test,
-serial test, runs tests), not only uniformity tests.""")
+(d) Uniformity and dependence
+A histogram or KS test looks at the values one at a time. A simulation might
+use three consecutive values as coordinates of a point, so the relationship
+between those values matters too.
+For RANDU, X(n+1) = 65539 X(n) mod 2^31. Since 65539 = 2^16 + 3, we get
+X(n+2) = 6 X(n+1) - 9 X(n) (mod 2^31). This puts the normalized triples on
+just 15 parallel planes in the unit cube, leaving most of the cube unsampled.
+A test such as the spectral test can pick up this pattern.""")
 
     # verify the RANDU claim above
     m = 2 ** 31

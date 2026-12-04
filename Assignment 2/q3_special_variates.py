@@ -20,7 +20,7 @@ def box_muller(u1, u2):
 
 
 def poisson(alpha, uniforms):
-    """Accept N = n when U1*U2*...*U(n+1) < e^-alpha."""
+    """Count the draws before the running product first falls below exp(-alpha)."""
     thr = math.exp(-alpha)
     p, steps = 1.0, []
     for n, u in enumerate(uniforms):
@@ -76,12 +76,11 @@ def main():
 
     print("""
   Erlang-k by convolution
-  An Erlang-k variable is the sum of k independent Exp(lambda) variables.
-  Each is X_i = -(1/lambda) ln U_i, so
-    X = sum -(1/lambda) ln U_i = -(1/lambda) ln(U1 U2 ... Uk)
-  since ln a + ln b = ln(ab). Multiply the k uniforms first and take only one
-  logarithm instead of k (logs are expensive), with exactly the same result.
-  (If the Erlang has overall mean 1/lambda, each phase has rate k*lambda.)""")
+  Add k independent exponential times with rate lambda to get the total time
+  for k phases. Each time is -(1/lambda) ln(U_i). Since adding logs is the
+  same as taking the log of a product, the total is
+  X = -(1/lambda) ln(U1 U2 ... Uk). If the total mean is 1/lambda, use rate
+  k*lambda for each phase.""")
 
     rng = random.Random(751)
     k, lam, reps = 3, 2.0, 100000

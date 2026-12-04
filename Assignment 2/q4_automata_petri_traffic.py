@@ -67,20 +67,17 @@ def main():
 
     print("""
 (b) Behavioural properties
- (i) k-bounded: place p is k-bounded if M(p) <= k in every marking reachable
-     from M0; the net is k-bounded if all places are. Safe = 1-bounded (no
-     place ever holds more than one token).
- (ii) Liveness: transition t is live if from every reachable marking some
-     firing sequence enables t again; the net is live if all transitions are
-     live (no part of the system can become permanently dead).
- (iii) Deadlock: a marking in which no transition is enabled. A net is
-     deadlock-free if no reachable marking is dead. A live net is always
-     deadlock-free, but not the other way round.
- Concurrency: two enabled transitions do not share input tokens, so firing
-     one does not disable the other; both can fire in any order.
- Conflict: two enabled transitions share an input place without enough
-     tokens for both, so firing one disables the other (a choice, e.g. two
-     processes competing for one mutex token).""")
+ 1. A place is k-bounded if it holds at most k tokens in every reachable
+    marking. The whole net is safe if each place is 1-bounded.
+ 2. A transition is live if from any reachable marking there is a way to
+    reach a marking where it can fire. The net is live if this holds for
+    every transition.
+ 3. A deadlock is a marking where no transition can fire. A net can avoid
+    deadlock even if some individual transitions can never fire again.
+ Two transitions are concurrent when there are enough tokens for both to
+ fire in either order. They are in conflict if firing one takes tokens needed
+ by the other. Two processes trying to take the same mutex token are an
+ example of conflict.""")
 
     print("(c) Nagel-Schreckenberg, 12 cells, vmax = 4, p = 0.25")
     pos, vel = [1, 5, 9], [3, 2, 4]
@@ -94,15 +91,10 @@ def main():
     print("  time t:   " + road(pos, vel))
     print("  time t+1: " + road(new, v3))
     print("""
-Why randomisation is essential: without it the model is deterministic, cars
-settle into a regular pattern and uniform flow never breaks down on its own.
-Real drivers sometimes slow down for no reason (overreacting, distraction,
-slow acceleration). The random dawdle with probability p models this. In
-dense traffic, one car slowing forces the car behind to brake more, which
-forces the next one to brake, and the slowdown grows as it travels backwards.
-A jam forms without any accident or bottleneck - a phantom jam - and moves
-backwards against the traffic, as seen on real highways. It also gives the
-realistic flow-density (fundamental) diagram and stop-and-go waves.""")
+The random slowdown lets a driver lose one unit of speed even when the gap
+ahead allows a higher speed. In dense traffic, the car behind may then need
+to brake too. The slowdown can spread from car to car and travel backwards
+along the road, forming a jam without a physical blockage.""")
 
 
 if __name__ == "__main__":

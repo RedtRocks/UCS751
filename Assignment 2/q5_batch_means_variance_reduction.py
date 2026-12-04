@@ -54,37 +54,25 @@ def main():
                    = (1/4) [sigma^2 + sigma^2 + 2 rho sigma^2]
                    = (1/4) 2 sigma^2 (1 + rho)
                    = (sigma^2 / 2)(1 + rho)
-  Independent runs (rho = 0) give sigma^2/2, so AV helps exactly when rho < 0.
-  The second run uses 1 - U_i wherever the first used U_i.
-  Condition: AV is guaranteed to reduce variance when the response is a
-  monotone function (all non-decreasing or all non-increasing) of each input
-  random number, used in a synchronised way. Then U and 1 - U push the output
-  in opposite directions, so Cov <= 0. If the response is not monotone, rho
-  can be positive and AV can increase the variance.""")
+  For independent runs, rho = 0 and the variance is sigma^2/2. A negative rho
+  lowers it. To get a negative correlation, try pairing U with 1 - U. For
+  X = e^U, a large U raises the first output and lowers the second. This
+  works when the response is monotone in the paired inputs and the draws
+  line up between the two runs.""")
     vi, va = antithetic_demo(random.Random(751))
     print(f"  check with X = e^U (monotone): Var of pair average, independent = {vi:.5f},"
           f" antithetic = {va:.5f}")
 
     print("""
-(c) Verification vs Validation
-Verification: "are we building the model right?" - checks that the program
-correctly implements the conceptual model (no bugs, does what was intended).
-Validation: "are we building the right model?" - checks that the model
-represents the real system accurately enough for the study's purpose.
-
-Verification techniques:
- 1. code walkthroughs and trace runs: compare the event list, clock and
-    state variables step by step with a hand simulation
- 2. test against known analytical results and extreme conditions, e.g. set
-    the model up as M/M/1 and compare with L = rho/(1 - rho), check Little's
-    law L = lambda W, check utilisation -> 1 as arrival rate -> service rate
-Validation techniques:
- 1. compare model output with real system data using statistical tests
-    (t-test / CI on the difference in average waiting time) with historical
-    input data
- 2. face validity / Turing test: experts compare model output reports with
-    real reports, plus sensitivity analysis to check the model reacts to
-    input changes the way experts expect""")
+(c) Verification and validation
+Verification checks that the code implements the model as intended. For a
+queue, trace a few arrivals and departures and compare them with a hand
+calculation. An M/M/1 test case can also be checked against its known mean
+number in the system, L = rho/(1 - rho).
+Validation checks whether the model is accurate enough for its intended use.
+Compare simulated waiting times with real observations and ask someone
+familiar with the system whether the model responds realistically when the
+inputs change.""")
 
 
 if __name__ == "__main__":

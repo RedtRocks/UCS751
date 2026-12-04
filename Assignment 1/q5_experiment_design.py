@@ -36,53 +36,39 @@ def main():
     print("  reduction is more useful than just adding runs.")
 
     print("""
-(b) Terminating vs steady-state simulation
-Terminating: a natural event ends each run and the starting conditions are
-part of the system (a bank open 9 am to 4 pm, a project that ends when the
-last activity finishes). Analysed with independent replications.
-Steady-state: we want long-run behaviour of a system that runs continuously
-(24x7 call centre, factory line). The initial state (e.g. empty and idle) is
-not typical, so early output is biased (initialisation bias).
-
-Replication-Deletion: make R independent replications of length m, delete the
-first d observations (warm-up, e.g. by Welch's method) in each, average the
-rest to get one mean per replication, and build a t-interval from the R
-i.i.d. means.
-Batch Means: one long run, delete the warm-up once, split the rest into k
-contiguous batches, treat the batch averages as roughly independent and build
-a t-interval from them.
-Trade-off: replication-deletion gives truly independent observations but pays
-the warm-up cost R times. Batch means wastes the warm-up only once, but batch
-means are autocorrelated; if batches are too small the variance is
-underestimated and the confidence interval is too narrow.""")
+(b) Terminating and steady-state simulations
+A bank-day simulation ends at closing time. Run it several times with
+independent random draws to see how the results vary from day to day.
+For a factory that runs continuously, the goal is to estimate long-run
+behavior. If the model starts empty, the first few observations can be
+unusually low. Drop a warm-up period before taking averages.
+Replication-deletion means running the model several times, dropping the
+warm-up from each run, and using one mean per run for the t-interval. Batch
+means uses one long run, drops the warm-up once, and splits the rest into
+batches. Use batches long enough that their means are roughly independent.
+Short batches can give a confidence interval that is too narrow.""")
 
     print("(c) Merge-event bias in PERT")
-    print("""At a merge node the event time is the MAX of the incoming path times. PERT
-uses only the critical path computed from expected times, i.e. it uses
-max(E[X], E[Y]). Since max is convex, E[max(X, Y)] >= max(E[X], E[Y]), so PERT
-underestimates the expected completion time (and overestimates the chance of
-meeting a deadline). The more parallel paths of similar length, the worse it is.
-Monte Carlo samples every activity time, does a full forward pass taking the
-actual max at each merge node, and records the completion time. Averaging over
-many runs gives an unbiased estimate of E[T], the distribution of T, and a
-criticality index for each activity.""")
+    print("""A merge node has to wait for every incoming path. If two paths take X and Y
+days, the wait is max(X, Y). Using only the path averages gives
+max(E[X], E[Y]), which can be smaller than E[max(X, Y)]. Either path can take
+longer on a particular run.
+To estimate the project duration, sample the activity times, find the latest
+arrival at each merge, and record the finishing time. The mean of those
+finishing times estimates the expected duration.""")
     est = merge_bias_demo(random.Random(751))
     print(f"  Demo: two parallel paths ~ N(10, 2^2). PERT says 10.00, "
           f"simulation gives E[max] = {est:.2f}")
 
     print("""
-Common Random Numbers for two (s, S) policies
+Common random numbers for two (s, S) policies
 Var(C1 - C2) = Var(C1) + Var(C2) - 2 Cov(C1, C2)
-If both policies face the same demands and lead times, C1 and C2 are
-positively correlated, so the covariance term reduces the variance of the
-difference and a real difference is found with fewer runs.
-This only works if the random numbers are synchronised. With one shared
-stream, the two policies order at different times and use different amounts
-of random numbers for lead times, so the demand on day 10 comes from a
-different random number in each model, the runs drift apart and the
-correlation is lost (it can even become negative). Giving each source of
-randomness its own dedicated stream (one for demand, one for lead time) keeps
-the demand on day t identical in both systems whatever the policies do.""")
+Give both policies the same demand on each day and match lead-time draws
+where the models allow it. If costs tend to rise and fall together, the
+positive covariance makes their difference less noisy.
+Use separate random streams for demand and lead time. With a shared stream,
+an extra order under one policy could use the draw that the other policy
+would use for the next day's demand.""")
 
 
 if __name__ == "__main__":
